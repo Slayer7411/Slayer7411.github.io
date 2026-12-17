@@ -1,0 +1,55 @@
+name: bug
+description: report a bug in a 741 app
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: app
+      options:
+        - HELIOS
+        - MINOS
+        - ORPHEUS
+        - CHARON
+        - STYX
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: app version
+      placeholder: "e.g. 1.2.3 or the build date shown in the app"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macos version
+      placeholder: "e.g. 15.4"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: steps
+      description: what you did, step by step
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: actual result
+    validations:
+      required: true

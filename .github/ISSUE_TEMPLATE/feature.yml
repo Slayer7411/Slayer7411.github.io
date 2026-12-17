@@ -1,0 +1,25 @@
+name: feature or improvement
+description: suggest a feature or an improvement for a 741 app
+title: "[feature] "
+labels: ["feature"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: app
+      options:
+        - HELIOS
+        - MINOS
+        - ORPHEUS
+        - CHARON
+        - STYX
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: description
+      description: what it should do, and why
+    validations:
+      required: true

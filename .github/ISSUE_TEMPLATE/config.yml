@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: discussions
+    url: https://github.com/Slayer7411/Slayer7411.github.io/discussions
+    about: questions and general talk about the 741 tools
+  - name: MINOS discussions
+    url: https://github.com/Slayer7411/MINOS-741-releases/discussions
+    about: talk about MINOS

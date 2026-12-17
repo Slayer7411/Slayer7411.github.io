@@ -1,0 +1,37 @@
+name: share a set
+description: send a set you played with 741 tools
+title: "[set] "
+labels: ["set"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: title
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: link
+      description: soundcloud, mixcloud or any other link
+      placeholder: "https://"
+    validations:
+      required: true
+  - type: textarea
+    id: tracklist
+    attributes:
+      label: tracklist
+      description: optional
+      placeholder: |
+        00:00 artist - title
+  - type: checkboxes
+    id: apps
+    attributes:
+      label: apps used
+      options:
+        - label: HELIOS
+        - label: MINOS
+        - label: ORPHEUS
+        - label: CHARON
+        - label: STYX
+        - label: other

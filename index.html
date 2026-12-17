@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>741 · start here</title>
+<meta name="description" content="741: native macos tools for djs. one library file shared by every app. start with HELIOS.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="741">
+<meta property="og:title" content="◆ 741 · start here">
+<meta property="og:description" content="native macos tools for djs. one library file shared by every app. start with HELIOS.">
+<meta property="og:url" content="https://slayer7411.github.io/">
+<meta property="og:image" content="https://slayer7411.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="◆ 741 · start here">
+<meta name="twitter:description" content="native macos tools for djs. one library file shared by every app. start with HELIOS.">
+<meta name="twitter:image" content="https://slayer7411.github.io/assets/og.png">
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family:"Cinzel"; src:url("assets/fonts/Cinzel.ttf") format("truetype"); font-weight:400 900; font-display:swap }
+@font-face { font-family:"IBM Plex Mono"; src:url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap }
+@font-face { font-family:"IBM Plex Mono"; src:url("assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight:600; font-display:swap }
+:root {
+  --void:#0a0a0a; --surface:#111010; --bone:#e8e4d8; --body:#cfc9bd; --mute:#8a857a; --low:#5c5850;
+  --red:#8b0000; --hair:#2a2826; --ash:#1a1918;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace; --serif:"Cinzel", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing:border-box }
+html { -webkit-text-size-adjust:100% }
+body { margin:0; background:var(--void); color:var(--bone); font:15px/1.6 var(--mono) }
+a { color:var(--bone); text-decoration-color:var(--red); text-decoration-thickness:1px; text-underline-offset:3px; overflow-wrap:anywhere }
+a:hover { text-decoration-thickness:2px }
+p { margin:0 0 12px; color:var(--body); max-width:68ch }
+ul, ol { margin:0 0 12px; padding:0; list-style:none }
+li { margin:6px 0; color:var(--body); max-width:68ch }
+li::before { content:"·"; color:var(--red); margin-right:10px }
+code, pre { font:inherit; font-size:13px }
+pre { background:var(--surface); border:1px solid var(--hair); padding:12px 14px; margin:8px 0 14px; overflow-x:auto; color:var(--bone) }
+.sym { color:var(--red) }
+
+main { max-width:820px; margin:0 auto; padding:0 20px 64px }
+
+.hero { padding:56px 0 30px }
+h1 { font:700 60px/1 var(--serif); letter-spacing:.2em; margin:0; color:var(--bone) }
+.tagline { font-size:17px; color:var(--bone); margin:18px 0 0; max-width:none }
+.social { margin:14px 0 0; font-size:13px; color:var(--mute) }
+.social a { margin-right:14px; white-space:nowrap }
+
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 0 }
+.btn { display:inline-block; padding:14px 22px; border:1px solid var(--bone); background:var(--bone); color:var(--void);
+  font:600 13px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; text-decoration:none; max-width:100%; text-align:center }
+.btn:hover { background:var(--red); border-color:var(--red); color:var(--bone) }
+.btn.ghost { background:transparent; color:var(--bone) }
+.btn.ghost:hover { background:transparent; border-color:var(--red); color:var(--bone) }
+.meta { font-size:12.5px; color:var(--low); margin:14px 0 0 }
+
+.banner { margin:34px 0 0 }
+.banner img { display:block; width:100%; height:auto; border:1px solid var(--hair) }
+
+section { border-top:1px solid var(--hair); padding:34px 0 30px }
+h2 { font:600 20px/1.2 var(--serif); letter-spacing:.16em; text-transform:uppercase; margin:0 0 18px; color:var(--bone) }
+h2 .sym { margin-right:10px }
+h3 { font:600 12px/1.4 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:24px 0 8px }
+
+.steps { counter-reset:step }
+.steps li { counter-increment:step; padding-left:0 }
+.steps li::before { content:counter(step, decimal-leading-zero) " "; color:var(--red); margin-right:10px }
+
+.diagram { border:1px solid var(--hair); background:var(--surface); padding:20px 16px; margin:0 0 14px }
+.diagram .row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center }
+.box { flex:1 1 130px; max-width:200px; border:1px solid var(--hair); padding:9px 10px; font-size:12px; line-height:1.4; text-align:center; color:var(--bone); letter-spacing:.04em }
+.box.lib { border-color:var(--bone); flex:1 1 220px; max-width:320px }
+.box.agent { border-style:dashed }
+.arrow { text-align:center; font-size:12px; color:var(--low); margin:10px 0; letter-spacing:.04em }
+.caption { font-size:12px; color:var(--low); margin:0 0 6px }
+
+.cards { display:grid; grid-template-columns:minmax(0,1fr); gap:12px }
+@media (min-width:640px) { .cards { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+.card { border:1px solid var(--hair); background:var(--surface); padding:18px 18px 16px }
+.card h3 { font:600 16px/1.2 var(--serif); letter-spacing:.14em; color:var(--bone); margin:0 0 8px }
+.card p { font-size:14px; margin:0 0 10px }
+.card .links { font-size:13px; color:var(--mute); margin:12px 0 0 }
+.card .links a { display:inline-block; margin:0 14px 6px 0; white-space:nowrap }
+.card code { color:var(--bone) }
+.card pre { font-size:12px; max-width:100% }
+
+.guide-block h3:first-child { margin-top:0 }
+.kv { font-size:13.5px }
+.kv li { margin:6px 0 }
+.kv code { color:var(--bone) }
+
+.feedback-buttons { margin-top:4px }
+.note { font-size:13px; color:var(--mute) }
+
+footer { border-top:1px solid var(--hair); padding-top:22px; font-size:12px; color:var(--low); letter-spacing:.08em }
+footer a { color:var(--mute); margin-right:16px; white-space:nowrap }
+footer .made { margin:0 0 12px; color:var(--bone); letter-spacing:.14em }
+
+@media (max-width:520px) {
+  body { font-size:14px }
+  main { padding:0 16px 52px }
+  .hero { padding-top:40px }
+  h1 { font-size:46px }
+  .btn { display:block; width:100% }
+  h2 { font-size:17px }
+  .box { flex:1 1 100% }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <h1><span class="sym">◆</span> 741</h1>
+  <p class="tagline">native macos tools for djs. one library file, shared by every app.</p>
+  <div class="actions">
+    <a class="btn" href="https://github.com/Slayer7411/HELIOS-741-releases/releases/download/latest-build/HELIOS-741.dmg">download HELIOS</a>
+    <a class="btn ghost" href="#guide">guide</a>
+  </div>
+  <p class="meta">HELIOS-741.dmg · macos 15+</p>
+  <p class="social">
+    <a href="https://instagram.com/minos_741">instagram</a>
+    <a href="https://soundcloud.com/minos-741">soundcloud</a>
+    <a href="https://github.com/Slayer7411">github</a>
+  </p>
+  <figure class="banner">
+    <img src="assets/banner.svg" width="1280" height="360" alt="" aria-hidden="true">
+  </figure>
+</header>
+
+<section id="start">
+  <h2><span class="sym">◆</span> START HERE</h2>
+  <p>you only need HELIOS. it installs and updates the other apps.</p>
+  <ol class="steps">
+    <li>download <a href="https://github.com/Slayer7411/HELIOS-741-releases/releases/download/latest-build/HELIOS-741.dmg">HELIOS-741.dmg</a> and open it.</li>
+    <li>HELIOS creates the library (<code>collection.741</code>) and sets the music folder, drive folder and backups.</li>
+    <li>HELIOS installs and updates MINOS, ORPHEUS, CHARON and STYX.</li>
+  </ol>
+  <p class="note">the apps also run without HELIOS, each with its own updater.</p>
+  <p class="note">requirements: macos 15+. <a href="https://github.com/Slayer7411/HELIOS-741-releases">all releases</a></p>
+</section>
+
+<section id="setup">
+  <h2><span class="sym">◆</span> THE SETUP</h2>
+  <p>one <code>.741</code> file (MNEMOSYNE format) holds the library. every app works on the same file.</p>
+  <div class="diagram" role="img" aria-label="HELIOS, MINOS, ORPHEUS, CHARON and STYX connect to mnemo-agent, which writes collection.741. on close it exports nml and xml, and rolling backups are kept.">
+    <p class="caption">apps</p>
+    <div class="row">
+      <div class="box">HELIOS</div>
+      <div class="box">MINOS</div>
+      <div class="box">ORPHEUS</div>
+      <div class="box">CHARON</div>
+      <div class="box">STYX</div>
+    </div>
+    <div class="arrow">▼ over the agent socket</div>
+    <div class="row">
+      <div class="box agent">mnemo-agent<br>background · LaunchAgent</div>
+    </div>
+    <div class="arrow">▼ writes</div>
+    <div class="row">
+      <div class="box lib">collection.741<br>one library file</div>
+    </div>
+    <div class="arrow">▼ on close · rolling</div>
+    <div class="row">
+      <div class="box">nml collection</div>
+      <div class="box">xml export</div>
+      <div class="box">backups<br>hourly · weekly · monthly · yearly</div>
+    </div>
+  </div>
+  <ul>
+    <li>changes go through mnemo-agent, with backups.</li>
+    <li>nml and xml export on close. folders and names are set in HELIOS.</li>
+    <li>apps without the agent run stand-alone.</li>
+  </ul>
+</section>
+
+<section id="apps">
+  <h2><span class="sym">◆</span> APPS</h2>
+  <div class="cards">
+
+    <article class="card">
+      <h3>HELIOS</h3>
+      <p>installer, updater and library setup for the 741 tools. macos.</p>
+      <p class="links"><a href="https://github.com/Slayer7411/HELIOS-741-releases">releases</a><a href="https://slayer7411.github.io/HELIOS-741-releases/">page</a><a href="https://slayer7411.github.io/HELIOS-741-releases/guide/">setup guide</a></p>
+    </article>
+
+    <article class="card">
+      <h3>MINOS</h3>
+      <p>native dj software for macos. 4 decks · two browsers side by side · tags · fx racks.</p>
+      <p class="links"><a href="https://github.com/Slayer7411/MINOS-741-releases">releases</a><a href="https://slayer7411.github.io/MINOS-741-releases/">page</a><a href="https://slayer7411.github.io/MINOS-741-releases/guide/">user guide</a><a href="https://github.com/Slayer7411/homebrew-tap">homebrew tap</a></p>
+      <p class="note">brew install --cask slayer7411/tap/minos-741</p>
+    </article>
+
+    <article class="card">
+      <h3>ORPHEUS</h3>
+      <p>a player for listening, not mixing. local files and streaming in one ui. mac · win · linux. early beta.</p>
+      <p class="links"><a href="https://github.com/Slayer7411/Orpheus-releases">releases</a><a href="https://slayer7411.github.io/Orpheus-releases/">page</a></p>
+    </article>
+
+    <article class="card">
+      <h3>CHARON</h3>
+      <p>macos. builds and update feed.</p>
+      <p class="links"><a href="https://github.com/Slayer7411/Charon-741-releases">releases</a></p>
+    </article>
+
+    <article class="card">
+      <h3>STYX</h3>
+      <p>digging workstation for macos. early beta. install and update it from HELIOS.</p>
+      <p class="links"><a href="https://github.com/Slayer7411/STYX-741-releases">releases</a><a href="https://slayer7411.github.io/STYX-741-releases/">page</a></p>
+    </article>
+
+    <article class="card">
+      <h3>741 skill for Claude Code</h3>
+      <p>what the <code>.741</code> file is, how to change a collection safely, what each 741 app does.</p>
+      <pre><code>claude plugin marketplace add Slayer7411/741-claude
+claude plugin install 741@741-claude</code></pre>
+      <p class="links"><a href="https://github.com/Slayer7411/741-claude">741-claude</a></p>
+    </article>
+
+  </div>
+</section>
+
+<section id="guide">
+  <h2><span class="sym">◆</span> GUIDE</h2>
+
+  <div class="guide-block">
+    <h3>first start</h3>
+    <ol class="steps">
+      <li>open HELIOS. the setup wizard starts.</li>
+      <li>choose the home: <code>My Drive/741</code> (default), another drive account or any local folder.</li>
+      <li>create a new <code>collection.741</code>, or adopt an existing home.</li>
+      <li>HELIOS installs and starts mnemo-agent.</li>
+      <li>install the apps under APPS.</li>
+    </ol>
+    <p class="note">already have a library? import an nml or xml collection, or a MINOS data folder. the plan is shown before anything is written.</p>
+  </div>
+
+  <div class="guide-block">
+    <h3>updates</h3>
+    <ul class="kv">
+      <li>per app, a channel: <b>newest build</b> (default, rolling <code>latest-build</code>) · <b>stable versions</b> (<code>vX.Y.Z</code>) · own folder · off.</li>
+      <li>an app is not updated while it runs. quit it, or the update installs on next quit.</li>
+      <li>HELIOS keeps the last 3 versions of each app for rollback.</li>
+      <li>HELIOS updates itself.</li>
+    </ul>
+  </div>
+
+  <div class="guide-block">
+    <h3>where data lives</h3>
+    <ul class="kv">
+      <li>library: <code>&lt;home&gt;/collection.741</code> · home default <code>My Drive/741</code></li>
+      <li>backups: <code>&lt;home&gt;/backups/</code> · exports: <code>&lt;home&gt;/exports/</code></li>
+      <li>setup file: <code>~/Library/Application Support/741/agent.json</code></li>
+    </ul>
+  </div>
+
+  <div class="guide-block">
+    <h3>backup and reset</h3>
+    <ul class="kv">
+      <li>backups are kept hourly, weekly, monthly and yearly. retention is set in HELIOS.</li>
+      <li>reset 741 setup (LIBRARY in HELIOS): stops the agent, removes its LaunchAgent and <code>agent.json</code>. collection, backups and exports stay.</li>
+    </ul>
+  </div>
+
+  <p class="note">full guides: <a href="https://slayer7411.github.io/HELIOS-741-releases/guide/">HELIOS setup</a> · <a href="https://slayer7411.github.io/MINOS-741-releases/guide/">MINOS user guide</a></p>
+</section>
+
+<section id="feedback">
+  <h2><span class="sym">◆</span> FEEDBACK</h2>
+  <p>ideas, feature requests, bug reports and sets.</p>
+  <div class="actions feedback-buttons">
+    <a class="btn" href="https://github.com/Slayer7411/Slayer7411.github.io/issues/new?template=feature.yml">suggest a feature</a>
+    <a class="btn" href="https://github.com/Slayer7411/Slayer7411.github.io/issues/new?template=bug.yml">report a bug</a>
+    <a class="btn" href="https://github.com/Slayer7411/Slayer7411.github.io/issues/new?template=set.yml">share a set</a>
+    <a class="btn ghost" href="https://github.com/Slayer7411/Slayer7411.github.io/discussions">discussions</a>
+  </div>
+  <ul>
+    <li>feature or improvement: app, description.</li>
+    <li>bug: app, version, macos, steps, expected and actual result.</li>
+    <li>set: title, link (soundcloud, mixcloud or other), tracklist (optional), apps used.</li>
+  </ul>
+  <p class="note">minos only: <a href="https://github.com/Slayer7411/MINOS-741-releases/discussions">MINOS discussions</a> · <a href="https://github.com/Slayer7411/MINOS-741-releases/issues">MINOS issues</a></p>
+</section>
+
+<footer>
+  <p class="made">◆ made by 741</p>
+  <p>
+    <a href="https://instagram.com/minos_741">instagram</a>
+    <a href="https://soundcloud.com/minos-741">soundcloud</a>
+    <a href="https://github.com/Slayer7411">github</a>
+  </p>
+</footer>
+
+</main>
+</body>
+</html>
